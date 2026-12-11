@@ -135,8 +135,12 @@ class ImportSongsFromSpotifyCSV private constructor(
                 // Gestione Artisti: Spotify usa "Artist Name(s)"
                 val artistsText = row["Artist Name(s)"].orEmpty()
 
-                // Gestione Durata: Spotify usa "Duration (ms)"
-                val durationText = formatAsDuration(row["Duration (ms)"]?.toLongOrNull() ?: 0L)
+                // Gestione Durata: Exportify usa "Track Duration (ms)"; altre fonti "Duration (ms)"
+                val durationText = formatAsDuration(
+                    row["Track Duration (ms)"]?.toLongOrNull()
+                        ?: row["Duration (ms)"]?.toLongOrNull()
+                        ?: 0L
+                )
 
                 spotifyTrackId = mediaId.split(":").lastOrNull()
 

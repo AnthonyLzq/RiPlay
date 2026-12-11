@@ -475,18 +475,6 @@ fun SongItem(
                 ) {
                     val song = mediaItem.asSong
                     when {
-                        isUnplayableTrack -> IconButton(
-                            icon = R.drawable.music_off,
-                            color = colorPalette.textDisabled,
-                            enabled = true,
-                            onClick = noOp,
-                        )
-                        song.isExclusivelyLocal && !song.isSpotifyTrack && !song.isDeezerTrack -> IconButton(
-                            icon = R.drawable.folder,
-                            color = colorPalette.accent,
-                            enabled = true,
-                            onClick = noOp,
-                        )
                         song.isSpotifyTrack || song.isDeezerTrack -> IconButton(
                             icon = R.drawable.alert,
                             color = colorPalette.accent,
@@ -498,6 +486,18 @@ fun SongItem(
                                     )
                                 }
                             },
+                        )
+                        isUnplayableTrack -> IconButton(
+                            icon = R.drawable.music_off,
+                            color = colorPalette.textDisabled,
+                            enabled = true,
+                            onClick = noOp,
+                        )
+                        song.isExclusivelyLocal && !song.isSpotifyTrack && !song.isDeezerTrack -> IconButton(
+                            icon = R.drawable.folder,
+                            color = colorPalette.accent,
+                            enabled = true,
+                            onClick = noOp,
                         )
                         song.isWebDav -> IconButton(
                             icon = R.drawable.cloud,
